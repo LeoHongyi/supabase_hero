@@ -51,11 +51,60 @@ export default {
           "4": "hsl(var(--chart-4))",
           "5": "hsl(var(--chart-5))",
         },
+        neon: {
+          purple: "#a855f7",
+          blue: "#3b82f6",
+          cyan: "#06b6d4",
+          pink: "#ec4899",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      animation: {
+        "float": "float 6s ease-in-out infinite",
+        "glow": "glow 2s ease-in-out infinite alternate",
+        "slide-in": "slideIn 0.5s ease-out forwards",
+        "slide-out": "slideOut 0.3s ease-in forwards",
+        "flip-in": "flipIn 0.6s ease-out forwards",
+        "pulse-glow": "pulseGlow 2s ease-in-out infinite",
+        "rotate-slow": "rotateSlow 20s linear infinite",
+      },
+      keyframes: {
+        float: {
+          "0%, 100%": { transform: "translateY(0px) rotateX(0deg)" },
+          "50%": { transform: "translateY(-10px) rotateX(2deg)" },
+        },
+        glow: {
+          "0%": { boxShadow: "0 0 20px rgba(168, 85, 247, 0.4), 0 0 40px rgba(168, 85, 247, 0.2)" },
+          "100%": { boxShadow: "0 0 30px rgba(59, 130, 246, 0.6), 0 0 60px rgba(59, 130, 246, 0.3)" },
+        },
+        slideIn: {
+          "0%": { opacity: "0", transform: "translateX(-50px) rotateY(-10deg)" },
+          "100%": { opacity: "1", transform: "translateX(0) rotateY(0deg)" },
+        },
+        slideOut: {
+          "0%": { opacity: "1", transform: "translateX(0) scale(1)" },
+          "100%": { opacity: "0", transform: "translateX(50px) scale(0.8)" },
+        },
+        flipIn: {
+          "0%": { opacity: "0", transform: "perspective(1000px) rotateX(-90deg)" },
+          "100%": { opacity: "1", transform: "perspective(1000px) rotateX(0deg)" },
+        },
+        pulseGlow: {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.5" },
+        },
+        rotateSlow: {
+          "0%": { transform: "rotate(0deg)" },
+          "100%": { transform: "rotate(360deg)" },
+        },
+      },
+      backgroundImage: {
+        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
+        "cyber-grid": "linear-gradient(rgba(168, 85, 247, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(168, 85, 247, 0.1) 1px, transparent 1px)",
       },
     },
   },
